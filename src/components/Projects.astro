@@ -22,7 +22,7 @@ const projects = [
     category: "Computer Vision & Robotics",
     highlight: "MSc Thesis — UNIR 2026",
     title: "6-DoF Pose Estimation for Robotic Bin Picking",
-    description: "Master's thesis: end-to-end pipeline integrating FoundationPose (Transformers, CVPR 2024) vs GDR-Net++ baseline on BOP benchmarks (AUC ADD-S 0.908 on YCB-V and 0.957 on T-LESS; +3.0 and +3.6 pp Mean AR over the baseline), with Diffusion Policy for multi-modal grasp trajectory generation. 300+ tests, bootstrap 95% confidence intervals published as a PyPI package (bop-bootstrap-ci), Lie group mathematics (SE(3)/SO(3)).",
+    description: "Master's thesis: end-to-end pipeline integrating FoundationPose (Transformers, CVPR 2024) vs GDR-Net++ baseline on BOP benchmarks (AUC ADD-S 0.908 on YCB-V and 0.957 on T-LESS; +3.0 and +3.6 pp Mean AR over the baseline), with a Diffusion Policy that generates grasp trajectories. Work after the thesis, all in simulation: a distilled one-step sampler (3.9 ms median on an M1) and pick-and-place under random appearance raised from 36% to 92% (no distractors). 300+ tests, bootstrap 95% confidence intervals published as a PyPI package (bop-bootstrap-ci), Lie group mathematics (SE(3)/SO(3)).",
     tags: ["Transformers", "Diffusion Models", "PyTorch", "SE(3) Lie Groups", "BOP Benchmark", "ROS 2"],
     link: "https://github.com/Giocrisrai/pose6dof-transformers-diffusion",
     demo: "https://giocrisrai.github.io/pose6dof-transformers-diffusion/",
@@ -30,7 +30,7 @@ const projects = [
   },
   {
     category: "AI for Education",
-    highlight: "Open source · live demo · 24 tests",
+    highlight: "Open source · live demo · 28 tests",
     title: "AI Code Reviewer",
     description: "Web app that grades student code against a rubric with Google Gemini: it ingests a GitHub repository or a ZIP file and returns per-criterion scores, actionable feedback and a final grade, exportable to PDF. The public demo runs without an API key and shows a sample report.",
     tags: ["React 19", "TypeScript", "Gemini", "Vitest", "GitHub Pages"],

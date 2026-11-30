@@ -8,8 +8,25 @@ interface Props {
 
 const {
   title = "Giocrisrai Godoy | AI Engineer — LLM Security & Assurance",
-  description = "AI Engineer & founder specializing in LLM security & assurance (OWASP LLM Top 10), AI agents, computer vision for robotics, and production-grade ML pipelines. Based in Puerto Montt, Chile — working with clients across Chile, LATAM and globally (remote). Ingeniero de IA: seguridad de agentes LLM, visión por computador y MLOps."
+  description = "AI Engineer specializing in LLM security & assurance (OWASP LLM Top 10), AI agents, computer vision for robotics, and production-grade ML pipelines. Based in Puerto Montt, Chile — working remotely. Ingeniero de IA: seguridad de agentes LLM, visión por computador y MLOps."
 } = Astro.props;
+
+const url = "https://www.giocrisrai.com/";
+const persona = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Giocrisrai Godoy Bonillo",
+  url,
+  jobTitle: "AI Engineer",
+  address: { "@type": "PostalAddress", addressLocality: "Puerto Montt", addressCountry: "CL" },
+  knowsLanguage: ["es", "en"],
+  knowsAbout: ["LLM security", "OWASP Top 10 for LLM Applications", "AI agents", "Computer vision", "MLOps"],
+  sameAs: [
+    "https://github.com/Giocrisrai",
+    "https://www.linkedin.com/in/giocrisrai/",
+    "https://huggingface.co/giocrisrai",
+  ],
+};
 ---
 
 <!doctype html>
@@ -21,6 +38,8 @@ const {
     <meta name="author" content="Giocrisrai Godoy Bonillo" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:url" content={url} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content="https://giocrisrai.com/images/og-image.png" />
@@ -36,6 +55,7 @@ const {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>{title}</title>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(persona)} />
   </head>
   <body class="antialiased">
     <a href="#hero" class="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[var(--color-accent)] focus:text-[var(--color-bg-primary)] focus:font-semibold">
