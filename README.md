@@ -1,14 +1,14 @@
 # Giocrisrai Godoy - Portfolio
 
-Personal portfolio website for Giocrisrai Godoy Bonillo, ML/AI Engineer.
+Personal portfolio website for Giocrisrai Godoy Bonillo, AI Engineer.
 
 Built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/). Deployed on [Netlify](https://www.netlify.com/).
 
 ## Development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:4321](http://localhost:4321)
@@ -16,8 +16,8 @@ Open [http://localhost:4321](http://localhost:4321)
 ## Build
 
 ```bash
-npm run build
-npm run preview
+pnpm build
+pnpm preview
 ```
 
 ## Deploy
