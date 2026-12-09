@@ -100,3 +100,6 @@ dist/
 .sourcebit-nextjs-cache.json
 .DS_Store
 .idea
+
+# Claude Code (worktrees y ajustes locales)
+.claude/
