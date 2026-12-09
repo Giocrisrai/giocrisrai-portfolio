@@ -7,6 +7,8 @@ const projects = [
     description: "Methodology and testing harness to assess the security of LLM agents and applications in production, mapped to the OWASP Top 10 for LLM Applications. Distilled from real audits: 5 probes (verbose errors, type confusion, system-prompt leakage, data integrity, unbounded input), a client-ready report generator, and CI across Python 3.11–3.13. Published on PyPI (pip install llm-agent-assurance), with a citable DOI: 10.5281/zenodo.24698791.",
     tags: ["OWASP LLM", "Red Teaming", "Prompt Injection", "Python", "Security"],
     link: "https://github.com/Giocrisrai/agent-assurance",
+    image: "/images/projects/agent-assurance.webp",
+    imageAlt: "Sample security report: findings table with severities mapped to OWASP LLM Top 10 categories",
     demo: "https://giocrisrai.github.io/agent-assurance/",
     demoLabel: "See a sample report",
   },
@@ -27,6 +29,8 @@ const projects = [
     description: "Master's thesis: end-to-end pipeline integrating FoundationPose (Transformers, CVPR 2024) vs GDR-Net++ baseline on BOP benchmarks (AUC ADD-S 0.908 on YCB-V and 0.957 on T-LESS; +3.0 and +3.6 pp Mean AR over the baseline), with a Diffusion Policy that generates grasp trajectories. Work after the thesis, all in simulation: a distilled one-step sampler (3.9 ms median on an M1) and pick-and-place under random appearance raised from 36% to 92% (no distractors). 300+ tests, bootstrap 95% confidence intervals published as a PyPI package (bop-bootstrap-ci), Lie group mathematics (SE(3)/SO(3)). Archived with DOI 10.5281/zenodo.24719056.",
     tags: ["Transformers", "Diffusion Models", "PyTorch", "SE(3) Lie Groups", "BOP Benchmark", "ROS 2"],
     link: "https://github.com/Giocrisrai/pose6dof-transformers-diffusion",
+    image: "/images/projects/pose6dof.webp",
+    imageAlt: "Thesis dashboard header with key metrics: AUC ADD-S 0.908, +3.0 pp over GDR-Net++, 6.29 s cycle time",
     demo: "https://giocrisrai.github.io/pose6dof-transformers-diffusion/",
     demoLabel: "Live dashboard",
   },
@@ -47,6 +51,8 @@ const projects = [
     description: "Modern autonomy stack for a Duckiebot on an end-of-life Jetson Nano (JetPack 4.6 / Python 3.6): YOLO26 object detection trained off-robot and deployed with TensorRT (mAP50 0.937), classical-vision lane following to keep the GPU for one network, two-layer route planning (reactive + A*/BFS), health monitoring, a native Jetson motor driver and a Gymnasium + PPO environment. 397 tests, simulation without the robot.",
     tags: ["YOLO", "TensorRT", "ROS", "Jetson", "Reinforcement Learning", "Robotics"],
     link: "https://github.com/Giocrisrai/duckietown-db21j4-autonomy",
+    image: "/images/projects/duckietown.webp",
+    imageAlt: "Simulator frame: the robot follows the lane markings and detects the red stop line at an intersection",
   },
   {
     category: "Conversational AI · Healthcare",
@@ -79,6 +85,8 @@ const projects = [
     description: "Deep learning over a high-resolution oceanographic model (CROCO-OCEAN) to predict environmental time-series variables at a real salmon-farming concession in southern Chile — the basis for early-warning and regulatory environmental reporting. NetCDF→CSV pipeline and DNN/CNN/RNN comparison.",
     tags: ["Time Series", "Deep Learning", "Oceanography", "Aquaculture", "TensorFlow"],
     link: "https://github.com/Giocrisrai/aquaculture-environmental-forecasting",
+    image: "/images/projects/aquaculture.webp",
+    imageAlt: "LSTM 24-hour forecast of normalized water temperature against observed values",
   },
   {
     category: "RAG & LLMs",
@@ -87,6 +95,8 @@ const projects = [
     description: "Chat with PDFs, Word files, slides and audio. Answers are grounded on the retrieved passages and cite the pages they came from. FastAPI backend on current OpenAI and Pinecone SDKs, Streamlit client, Docker, and a local backend that runs the whole pipeline offline.",
     tags: ["RAG", "FastAPI", "OpenAI", "Pinecone", "Docker", "Streamlit"],
     link: "https://github.com/Giocrisrai/chatpdfgio",
+    image: "/images/projects/chatpdfgio.webp",
+    imageAlt: "In-browser retrieval demo: a question with the ranked document passages that answer it",
     demo: "https://giocrisrai.github.io/chatpdfgio/",
     demoLabel: "In-browser retrieval demo",
   },
@@ -97,6 +107,8 @@ const projects = [
     description: "Free software for practicing guitar on macOS: real-time pitch detection from the Rocksmith Real Tone cable, a tuner and fretboard monitor, monophonic exercises (scales, arpeggios, intervals, reading) graded on note, intonation and tempo, and a play-along lane. Python audio core + React 19 interface.",
     tags: ["DSP", "Pitch Detection", "NumPy", "React", "Python"],
     link: "https://github.com/Giocrisrai/guitar-practice-trainer",
+    image: "/images/projects/guitar.webp",
+    imageAlt: "Practice screen with a scrolling note highway and fret numbers",
   },
   {
     category: "Data Science & MLOps",
@@ -128,8 +140,14 @@ const projects = [
               {project.highlight}
             </span>
           </div>
-          <div class="flex items-start justify-between gap-4">
-            <div class="flex-1">
+          <div class:list={["grid gap-6 items-start", project.image && "md:grid-cols-[minmax(0,1fr)_18rem]"]}>
+          {project.image && (
+            <a href={project.demo ?? project.link} target="_blank" rel="noopener noreferrer" class="block md:order-last rounded-lg overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-accent)]/60 transition-colors" aria-label={`Open ${project.title}${project.demo ? " demo" : " on GitHub"}`}>
+              <img src={project.image} alt={project.imageAlt} width="800" height="450" loading="lazy" decoding="async" class="w-full h-auto aspect-video object-cover" />
+            </a>
+          )}
+          <div class="flex items-start justify-between gap-4 min-w-0">
+            <div class="flex-1 min-w-0">
               <h3 class="text-xl sm:text-2xl font-semibold mb-3 group-hover:text-[var(--color-accent)] transition-colors">
                 {project.title}
               </h3>
@@ -154,6 +172,7 @@ const projects = [
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
               </a>
             )}
+          </div>
           </div>
         </div>
       ))}
