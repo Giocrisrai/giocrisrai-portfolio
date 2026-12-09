@@ -10,7 +10,7 @@ const navLinks = [
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-[var(--color-bg-primary)]/80 backdrop-blur-md border-b border-[var(--color-border)]/50">
   <nav aria-label="Main navigation" class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="#hero" class="text-xl font-bold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors">
+    <a href="#hero" class="py-2 text-xl font-bold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors">
       GG
     </a>
     <ul class="hidden md:flex items-center gap-8">
@@ -21,22 +21,34 @@ const navLinks = [
           </a>
         </li>
       ))}
+      <li>
+        <a href="/cv/Giocrisrai_Godoy_AI_Engineer_CV.pdf" download class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg border border-[var(--color-accent)]/60 text-[var(--color-accent)] hover:bg-[var(--color-accent)]/10 transition-colors">
+          <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+          CV <span class="sr-only">(PDF)</span>
+        </a>
+      </li>
     </ul>
-    <button id="menu-toggle" class="md:hidden text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+    <button id="menu-toggle" class="md:hidden p-2.5 -mr-2.5 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
     </button>
   </nav>
   <div id="mobile-menu" class="hidden md:hidden border-t border-[var(--color-border)]/50 bg-[var(--color-bg-primary)]/95 backdrop-blur-md">
-    <ul class="px-6 py-4 space-y-4">
+    <ul class="px-6 py-3 space-y-1">
       {navLinks.map(link => (
         <li>
-          <a href={link.href} class="block text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors mobile-link">
+          <a href={link.href} class="block py-2 text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors mobile-link">
             {link.label}
           </a>
         </li>
       ))}
+      <li>
+        <a href="/cv/Giocrisrai_Godoy_AI_Engineer_CV.pdf" download class="inline-flex items-center gap-2 py-2 font-medium text-[var(--color-accent)] mobile-link">
+          <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
+          Download CV <span class="sr-only">(PDF)</span>
+        </a>
+      </li>
     </ul>
   </div>
 </header>
