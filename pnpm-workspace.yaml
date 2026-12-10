@@ -1,3 +1,7 @@
 allowBuilds:
   esbuild: false
   sharp: false
+
+# Parche de seguridad (3 GHSA moderados): css-what es dependencia transitiva de astro > svgo > css-select.
+overrides:
+  css-what: ">=8.1.0 <9"
