@@ -1,28 +1,48 @@
-# Giocrisrai Godoy - Portfolio
+# Giocrisrai Godoy · Portfolio
 
-Personal portfolio website for Giocrisrai Godoy Bonillo, AI Engineer.
+**Live:** [giocrisrai.com](https://www.giocrisrai.com/)
 
-Built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/). Deployed on [Netlify](https://www.netlify.com/).
+[![Giocrisrai Godoy, AI Engineer: LLM security and assurance](public/images/og-image.png)](https://www.giocrisrai.com/)
+
+Personal site of Giocrisrai Godoy Bonillo, AI Engineer (LLM security & assurance, AI agents,
+computer vision for robotics, MLOps). One static page: projects, experience, education, contact
+and a downloadable CV.
+
+## Stack and quality
+
+- [Astro 7](https://astro.build/) (static output) and [Tailwind CSS 4](https://tailwindcss.com/),
+  with a self-hosted Inter variable font (no third-party requests).
+- Lighthouse: 100 in performance, accessibility, best practices and SEO, on mobile and desktop.
+- Security: a Content Security Policy that Astro generates with per-build hashes, plus HSTS,
+  `X-Frame-Options`, `nosniff`, COOP, `Referrer-Policy` and `Permissions-Policy` (see `netlify.toml`).
+- Hashed assets in `/_astro/` are cached for a year; structured data (`schema.org/Person`) and
+  Open Graph metadata are included.
+
+## Structure
+
+```
+src/pages/index.astro     the page, composed from the sections below
+src/components/           Header, Hero, ValueProp, Projects, Experience, Education, Contact, Footer
+src/layouts/              base layout: metadata, Open Graph, JSON-LD, font preload
+public/                   favicons, project thumbnails, Open Graph image and the CV (PDF)
+```
 
 ## Development
 
+Requires Node 24 and pnpm.
+
 ```bash
 pnpm install
-pnpm dev
-```
-
-Open [http://localhost:4321](http://localhost:4321)
-
-## Build
-
-```bash
-pnpm build
+pnpm dev        # http://localhost:4321
+pnpm build      # static site in dist/
 pnpm preview
 ```
 
+Adding an external script or embed means adding its origin to the CSP in `astro.config.mjs`.
+
 ## Deploy
 
-Pushes to `master` trigger automatic deployment via Netlify.
+Every push to `master` deploys to Netlify.
 
 ## Contact
 
