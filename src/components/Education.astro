@@ -33,6 +33,25 @@ const certifications = [
   { name: "Applied Research & Innovation Diploma", issuer: "Duoc UC (110h, grade 7.0/7.0)", year: "2025" },
   { name: "Reinforcement Learning Algorithms", issuer: "Pluralsight", year: "2023" },
 ];
+// Publicaciones verificadas (artículo, certificados y diplomas); coautoría, en orden de autores.
+const publications = [
+  {
+    title: "IA Generativa en la Retroalimentación Educativa: Transformación Académica mediante Evaluación Adaptativa Potenciada por IA",
+    venue: "Atenas, no. 64, e10697 · journal article",
+    year: "2026",
+    url: "https://atenas.umcc.cu/index.php/atenas/article/view/3032",
+  },
+  {
+    title: "Krino Insight: retroalimentación asistida por IA generativa",
+    venue: "V CIIDES 2026, Universidad Andrés Bello · selected as a chapter for an edited Dykinson volume",
+    year: "2026",
+  },
+  {
+    title: "IA generativa en la retroalimentación educativa",
+    venue: "SOCHEDI 2026, 38th Chilean Congress on Engineering Education, Universidad Católica de Temuco",
+    year: "2026",
+  },
+];
 ---
 
 <section id="education" class="py-24 bg-[var(--color-bg-secondary)]/50">
@@ -76,6 +95,20 @@ const certifications = [
             ))}
           </div>
         </div>
+        <h3 class="text-xl font-semibold mt-12 mb-2">Publications</h3>
+        <p class="text-sm text-[var(--color-text-muted)] mb-6">With G. Pinto-Fuentes, C. González-Castro and G. Barrientos-Tereucan (krinoInsight team).</p>
+        <ul class="space-y-5">
+          {publications.map(pub => (
+            <li>
+              {pub.url ? (
+                <a href={pub.url} target="_blank" rel="noopener noreferrer" class="font-medium text-sm hover:text-[var(--color-accent)] transition-colors">{pub.title}</a>
+              ) : (
+                <p class="font-medium text-sm">{pub.title}</p>
+              )}
+              <p class="text-xs text-[var(--color-text-muted)] mt-1">{pub.venue} · {pub.year}</p>
+            </li>
+          ))}
+        </ul>
         <div class="flex flex-wrap gap-x-6 gap-y-2 mt-8">
         <a
           href="https://orcid.org/0000-0002-9749-3918"
@@ -83,7 +116,7 @@ const certifications = [
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 py-1 text-sm text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors"
         >
-          Publications and research record on ORCID
+          Full research record on ORCID
         </a>
         <a
           href="https://scholar.google.com/citations?user=koPbchMAAAAJ"
