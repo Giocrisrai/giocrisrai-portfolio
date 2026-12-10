@@ -12,3 +12,11 @@ for = "/*"
   X-Frame-Options = "DENY"
   Referrer-Policy = "strict-origin-when-cross-origin"
   Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+  Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+  Cross-Origin-Opener-Policy = "same-origin"
+
+# Archivos con hash en el nombre (CSS y fuentes): caché de un año.
+[[headers]]
+for = "/_astro/*"
+  [headers.values]
+  Cache-Control = "public, max-age=31536000, immutable"
