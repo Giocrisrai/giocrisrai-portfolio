@@ -15,8 +15,8 @@ const {
 
 const url = "https://www.giocrisrai.com/";
 const persona = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${url}#persona`,
   name: "Giocrisrai Godoy Bonillo",
   url,
   jobTitle: "AI Engineer",
@@ -30,7 +30,29 @@ const persona = {
     "https://orcid.org/0000-0002-9749-3918",
     "https://scholar.google.com/citations?user=koPbchMAAAAJ",
   ],
+  identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: "0000-0002-9749-3918" },
+  worksFor: { "@type": "CollegeOrUniversity", name: "Duoc UC", url: "https://www.duoc.cl/" },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Universidad Internacional de La Rioja (UNIR)" },
+    { "@type": "CollegeOrUniversity", name: "Universidad Nacional Experimental Politécnica (UNEXPO)" },
+  ],
 };
+// Artículo publicado (coautoría); el resto de obras está en ORCID.
+const articulo = {
+  "@type": "ScholarlyArticle",
+  headline: "IA Generativa en la Retroalimentación Educativa: Transformación Académica mediante Evaluación Adaptativa Potenciada por IA",
+  inLanguage: "es",
+  datePublished: "2026",
+  url: "https://atenas.umcc.cu/index.php/atenas/article/view/3032",
+  isPartOf: { "@type": "Periodical", name: "Atenas" },
+  author: [
+    { "@type": "Person", name: "G. Pinto-Fuentes" },
+    { "@type": "Person", name: "C. González-Castro" },
+    { "@id": `${url}#persona` },
+    { "@type": "Person", name: "G. Barrientos-Tereucan" },
+  ],
+};
+const datosEstructurados = { "@context": "https://schema.org", "@graph": [persona, articulo] };
 ---
 
 <!doctype html>
@@ -61,7 +83,7 @@ const persona = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0f172a" />
     <title>{title}</title>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(persona)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
   </head>
   <body class="antialiased">
     <a href="#hero" class="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[var(--color-accent)] focus:text-[var(--color-bg-primary)] focus:font-semibold">
