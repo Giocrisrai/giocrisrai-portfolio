@@ -1,5 +1,9 @@
 ---
-const degrees = [
+import { certificaciones, publicaciones, titulos, traducir } from "../i18n/es";
+const { lang = "en" } = Astro.props;
+const es = lang === "es";
+const t = (en: string, sp: string) => (es ? sp : en);
+const degreesBase = [
   {
     title: "MSc Mathematical Engineering & Computation",
     institution: "Universidad Internacional de La Rioja (UNIR)",
@@ -23,7 +27,7 @@ const degrees = [
   },
 ];
 
-const certifications = [
+const certificationsBase = [
   { name: "Azure AI Fundamentals", issuer: "Microsoft", year: "2024" },
   { name: "Generative AI with Large Language Models", issuer: "DeepLearning.AI + AWS", year: "2025" },
   { name: "Visual Recognition with Deep Learning", issuer: "Universidad de Chile", year: "2024" },
@@ -34,7 +38,7 @@ const certifications = [
   { name: "Reinforcement Learning Algorithms", issuer: "Pluralsight", year: "2023" },
 ];
 // Publicaciones verificadas (artículo, certificados y diplomas); coautoría, en orden de autores.
-const publications = [
+const publicationsBase = [
   {
     title: "IA Generativa en la Retroalimentación Educativa: Transformación Académica mediante Evaluación Adaptativa Potenciada por IA",
     venue: "Atenas, no. 64, e10697 · journal article",
@@ -52,20 +56,23 @@ const publications = [
     year: "2026",
   },
 ];
+const degrees = es ? traducir(degreesBase, titulos, "title") : degreesBase;
+const certifications = es ? traducir(certificationsBase, certificaciones, "name") : certificationsBase;
+const publications = es ? traducir(publicationsBase, publicaciones, "title") : publicationsBase;
 ---
 
 <section id="education" class="py-24 bg-[var(--color-bg-secondary)]/50">
   <div class="max-w-6xl mx-auto px-6">
     <div class="text-center mb-16">
-      <h2 class="text-3xl sm:text-4xl font-bold mb-4">Education & Credentials</h2>
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4">{t("Education & Credentials", "Formación y credenciales")}</h2>
       <p class="text-[var(--color-text-secondary)] max-w-2xl mx-auto text-lg">
-        A master's in AI, a second master's in mathematical engineering with the thesis already defended, an engineering background, and continuous applied research.
+        {t("A master's in AI, a second master's in mathematical engineering with the thesis already defended, an engineering background, and continuous applied research.", "Un magíster en IA, un segundo magíster en ingeniería matemática con la tesis ya defendida, formación de ingeniero e investigación aplicada continua.")}
       </p>
     </div>
     <div class="grid lg:grid-cols-2 gap-10">
       <!-- Degrees -->
       <div>
-        <h3 class="text-xl font-semibold mb-6">Degrees</h3>
+        <h3 class="text-xl font-semibold mb-6">{t("Degrees", "Títulos y grados")}</h3>
         <div class="relative">
           <div class="absolute left-0 top-0 bottom-0 w-px bg-[var(--color-border)]"></div>
           <div class="space-y-8">
@@ -77,7 +84,7 @@ const publications = [
                     <h4 class="font-semibold">{degree.title}</h4>
                     {degree.inProgress && (
                       <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--color-accent)]/10 text-[var(--color-accent)] font-medium">
-                        Thesis defended
+                        {t("Thesis defended", "Tesis defendida")}
                       </span>
                     )}
                   </div>
@@ -95,8 +102,8 @@ const publications = [
             ))}
           </div>
         </div>
-        <h3 class="text-xl font-semibold mt-12 mb-2">Publications</h3>
-        <p class="text-sm text-[var(--color-text-muted)] mb-6">With G. Pinto-Fuentes, C. González-Castro and G. Barrientos-Tereucan (krinoInsight team).</p>
+        <h3 class="text-xl font-semibold mt-12 mb-2">{t("Publications", "Publicaciones")}</h3>
+        <p class="text-sm text-[var(--color-text-muted)] mb-6">{t("With G. Pinto-Fuentes, C. González-Castro and G. Barrientos-Tereucan (krinoInsight team).", "Con G. Pinto-Fuentes, C. González-Castro y G. Barrientos-Tereucan (equipo de krinoInsight).")}</p>
         <ul class="space-y-5">
           {publications.map(pub => (
             <li>
@@ -116,7 +123,7 @@ const publications = [
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 py-1 text-sm text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors"
         >
-          Full research record on ORCID
+          {t("Full research record on ORCID", "Registro completo de investigación en ORCID")}
         </a>
         <a
           href="https://scholar.google.com/citations?user=koPbchMAAAAJ"
@@ -131,7 +138,7 @@ const publications = [
 
       <!-- Certifications -->
       <div>
-        <h3 class="text-xl font-semibold mb-6">Key Certifications</h3>
+        <h3 class="text-xl font-semibold mb-6">{t("Key Certifications", "Certificaciones destacadas")}</h3>
         <div class="space-y-0">
           {certifications.map((cert, i) => (
             <div class:list={["py-3 flex items-start justify-between gap-4", i < certifications.length - 1 && "border-b border-[var(--color-border)]/50"]}>
@@ -149,7 +156,7 @@ const publications = [
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 mt-6 py-1 text-sm text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors"
         >
-          View certifications on LinkedIn
+          {t("View certifications on LinkedIn", "Ver certificaciones en LinkedIn")}
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
         </a>
       </div>

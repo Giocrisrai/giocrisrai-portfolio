@@ -1,23 +1,29 @@
+---
+const { lang = "en" } = Astro.props;
+const es = lang === "es";
+const t = (en: string, sp: string) => (es ? sp : en);
+---
+
 <section id="contact" class="py-24">
   <div class="max-w-6xl mx-auto px-6 text-center">
-    <h2 class="text-3xl sm:text-4xl font-bold mb-4">Let's Work Together</h2>
+    <h2 class="text-3xl sm:text-4xl font-bold mb-4">{t("Let's Work Together", "Trabajemos juntos")}</h2>
     <p class="text-[var(--color-text-secondary)] max-w-2xl mx-auto text-lg mb-3">
-      Available for AI engineering projects, LLM security audits, consulting and research collaborations — with clients in Chile, LATAM and worldwide (remote). Also open to senior/fractional AI roles.
+      {t("Available for AI engineering projects, LLM security audits, consulting and research collaborations — with clients in Chile, LATAM and worldwide (remote). Also open to senior/fractional AI roles.", "Disponible para proyectos de ingeniería de IA, auditorías de seguridad de agentes LLM, consultoría y colaboraciones de investigación, con clientes en Chile, Latinoamérica y el resto del mundo (remoto). También para cargos senior o fraccionales en IA.")}
     </p>
     <p class="text-[var(--color-text-muted)] max-w-2xl mx-auto mb-10">
-      Disponible para proyectos de IA, auditorías de seguridad de agentes LLM y consultoría. Español e inglés.
+      {t("Disponible para proyectos de IA, auditorías de seguridad de agentes LLM y consultoría. Español e inglés.", "Available in Spanish and English.")}
     </p>
     <div class="flex flex-wrap justify-center gap-4 mb-10">
-      <a href="mailto:contact@giocrisrai.com" aria-label="Send me an email at contact@giocrisrai.com" class="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-accent)] text-[var(--color-bg-primary)] font-semibold rounded-lg hover:bg-[var(--color-accent-hover)] transition-colors">
+      <a href="mailto:contact@giocrisrai.com" aria-label={t("Send me an email at contact@giocrisrai.com", "Escríbeme a contact@giocrisrai.com")} class="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-accent)] text-[var(--color-bg-primary)] font-semibold rounded-lg hover:bg-[var(--color-accent-hover)] transition-colors">
         <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
-        Send me an email
+        {t("Send me an email", "Escríbeme un correo")}
       </a>
       <a href="https://www.linkedin.com/in/giocrisrai/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 border border-[var(--color-border)] text-[var(--color-text-primary)] rounded-lg hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors">
-        Connect on LinkedIn
+        {t("Connect on LinkedIn", "Conectar en LinkedIn")}
       </a>
       <a href="/cv/Giocrisrai_Godoy_AI_Engineer_CV.pdf" download class="inline-flex items-center gap-2 px-6 py-3 border border-[var(--color-border)] text-[var(--color-text-primary)] rounded-lg hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors">
         <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-        Download CV <span class="sr-only">(PDF)</span>
+        {t("Download CV", "Descargar CV")} <span class="sr-only">{t("(PDF)", "(PDF, en inglés)")}</span>
       </a>
     </div>
     <div class="flex justify-center items-center gap-2">

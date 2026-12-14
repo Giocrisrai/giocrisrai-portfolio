@@ -1,5 +1,9 @@
 ---
-const timeline = [
+import { experiencia, periodo, traducir } from "../i18n/es";
+const { lang = "en" } = Astro.props;
+const es = lang === "es";
+const t = (en: string, sp: string) => (es ? sp : en);
+const base = [
   {
     period: "Jun 2026 — Present",
     roles: [
@@ -56,14 +60,17 @@ const timeline = [
     ],
   },
 ];
+const timeline = es
+  ? base.map(e => ({ period: periodo(e.period), roles: traducir(e.roles, experiencia, "title") }))
+  : base;
 ---
 
 <section id="experience" class="py-24">
   <div class="max-w-6xl mx-auto px-6">
     <div class="text-center mb-16">
-      <h2 class="text-3xl sm:text-4xl font-bold mb-4">Experience</h2>
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4">{t("Experience", "Experiencia")}</h2>
       <p class="text-[var(--color-text-secondary)] max-w-2xl mx-auto text-lg">
-        From manufacturing floors to AI research labs — a trajectory built on solving real problems with technology.
+        {t("From manufacturing floors to AI research labs — a trajectory built on solving real problems with technology.", "De la planta de manufactura a la investigación en IA: una trayectoria hecha de resolver problemas reales con tecnología.")}
       </p>
     </div>
     <div class="relative">

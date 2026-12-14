@@ -1,3 +1,9 @@
+---
+const { lang = "en" } = Astro.props;
+const es = lang === "es";
+const t = (en: string, sp: string) => (es ? sp : en);
+---
+
 <section id="hero" class="min-h-screen flex items-center relative overflow-hidden">
   <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-br from-[var(--color-bg-primary)] via-[var(--color-bg-primary)] to-[var(--color-bg-secondary)]"></div>
   <div aria-hidden="true" class="absolute top-32 right-1/4 w-96 h-96 bg-[var(--color-accent)]/5 rounded-full blur-3xl"></div>
@@ -7,23 +13,31 @@
       src="/images/giocrisrai-godoy.webp"
       srcset="/images/giocrisrai-godoy-192.webp 192w, /images/giocrisrai-godoy.webp 460w"
       sizes="(min-width: 1024px) 272px, 96px"
-      alt="Portrait of Giocrisrai Godoy"
+      alt={t("Portrait of Giocrisrai Godoy", "Retrato de Giocrisrai Godoy")}
       width="460" height="460" decoding="async"
       class="w-24 h-24 mb-6 rounded-full object-cover border border-[var(--color-border)] lg:order-last lg:mb-0 lg:w-[17rem] lg:h-[17rem] lg:rounded-3xl lg:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.7)]"
     />
     <div class="max-w-3xl">
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-3 text-balance">
-        Hi, I'm <span class="text-[var(--color-accent)]">Giocrisrai</span> Godoy
+        {t("Hi, I'm", "Hola, soy")} <span class="text-[var(--color-accent)]">Giocrisrai</span> Godoy
       </h1>
-      <p class="text-lg sm:text-xl font-medium text-[var(--color-text-primary)] mb-6">AI Engineer — LLM Agents, RAG &amp; LLM Security <span class="text-[var(--color-text-muted)] font-normal">· Puerto Montt, Chile</span></p>
+      <p class="text-lg sm:text-xl font-medium text-[var(--color-text-primary)] mb-6">{t("AI Engineer — LLM Agents, RAG & LLM Security", "AI Engineer — agentes LLM, RAG y seguridad de LLM")} <span class="text-[var(--color-text-muted)] font-normal">· Puerto Montt, Chile</span></p>
       <p class="text-lg sm:text-xl text-[var(--color-text-secondary)] leading-relaxed mb-6 max-w-2xl">
-        I take AI from a client's first conversation to a system <span class="text-[var(--color-text-primary)]">running in production</span>: LLM agents and RAG, security audits against the OWASP LLM Top 10, computer vision for robotics, and the data pipelines underneath. I work directly with the teams who will use and operate what I build.
+        {es ? (
+          <Fragment>Llevo la IA desde la primera conversación con el cliente hasta un sistema <span class="text-[var(--color-text-primary)]">funcionando en producción</span>: agentes LLM y RAG, auditorías de seguridad según el OWASP LLM Top 10, visión por computador para robótica y los pipelines de datos que lo sostienen. Trabajo directamente con los equipos que van a usar y operar lo que construyo.</Fragment>
+        ) : (
+          <Fragment>I take AI from a client's first conversation to a system <span class="text-[var(--color-text-primary)]">running in production</span>: LLM agents and RAG, security audits against the OWASP LLM Top 10, computer vision for robotics, and the data pipelines underneath. I work directly with the teams who will use and operate what I build.</Fragment>
+        )}
       </p>
       <p class="text-base text-[var(--color-text-muted)] leading-relaxed mb-8 max-w-2xl">
-        Open to Senior AI Engineer, Forward Deployed Engineer and AI Security roles — remote from Chile, overlapping U.S. and European hours. <span class="text-[var(--color-text-secondary)]">Disponible para proyectos y colaboraciones — español e inglés.</span>
+        {es ? (
+          <Fragment>Disponible para proyectos de IA, auditorías de seguridad de agentes LLM y consultoría, y para cargos de Senior AI Engineer, Forward Deployed Engineer y seguridad de IA. Remoto desde Chile, en español e inglés.</Fragment>
+        ) : (
+          <Fragment>Open to Senior AI Engineer, Forward Deployed Engineer and AI Security roles — remote from Chile, overlapping U.S. and European hours. <span class="text-[var(--color-text-secondary)]">Disponible para proyectos y colaboraciones — español e inglés.</span></Fragment>
+        )}
       </p>
       <div class="flex flex-wrap gap-3 mb-10">
-        {["LLM Agents & MCP", "RAG", "LLM Security & Assurance", "OWASP LLM Top 10", "Forward-Deployed Delivery", "Computer Vision", "MLOps & Data Eng.", "Deep Learning"].map(tag => (
+        {(es ? ["Agentes LLM y MCP", "RAG", "Seguridad de LLM", "OWASP LLM Top 10", "Entrega de cara al cliente", "Visión por computador", "MLOps e ing. de datos", "Deep Learning"] : ["LLM Agents & MCP", "RAG", "LLM Security & Assurance", "OWASP LLM Top 10", "Forward-Deployed Delivery", "Computer Vision", "MLOps & Data Eng.", "Deep Learning"]).map(tag => (
           <span class="px-3 py-1 text-sm rounded-full border border-[var(--color-accent)]/30 text-[var(--color-accent)] bg-[var(--color-accent)]/5">
             {tag}
           </span>
@@ -31,14 +45,14 @@
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a href="#projects" class="px-6 py-3 bg-[var(--color-accent)] text-[var(--color-bg-primary)] font-semibold rounded-lg hover:bg-[var(--color-accent-hover)] transition-colors">
-          View My Work
+          {t("View My Work", "Ver mi trabajo")}
         </a>
         <a href="/cv/Giocrisrai_Godoy_AI_Engineer_CV.pdf" download class="inline-flex items-center gap-2 px-6 py-3 border border-[var(--color-accent)]/60 text-[var(--color-accent)] rounded-lg hover:bg-[var(--color-accent)]/10 transition-colors">
           <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-          Download CV <span class="sr-only">(PDF)</span>
+          {t("Download CV", "Descargar CV")} <span class="sr-only">{t("(PDF)", "(PDF, en inglés)")}</span>
         </a>
         <a href="#contact" class="px-6 py-3 border border-[var(--color-border)] text-[var(--color-text-primary)] rounded-lg hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors">
-          Get in Touch
+          {t("Get in Touch", "Contacto")}
         </a>
       </div>
       <div class="flex items-center gap-2 mt-10 -ml-2">

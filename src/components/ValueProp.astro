@@ -1,5 +1,9 @@
 ---
-const blocks = [
+import { propuesta, traducir } from "../i18n/es";
+const { lang = "en" } = Astro.props;
+const es = lang === "es";
+const t = (en: string, sp: string) => (es ? sp : en);
+const base = [
   {
     icon: `<svg aria-hidden="true" focusable="false" class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" /></svg>`,
     title: "LLM Security & Assurance",
@@ -37,14 +41,15 @@ const blocks = [
     tags: ["Forward Deployed", "Scoping", "Prototype to Production", "Technical Reports", "Corporate Training"],
   },
 ];
+const blocks = es ? traducir(base, propuesta, "title") : base;
 ---
 
 <section id="about" class="py-24">
   <div class="max-w-6xl mx-auto px-6">
     <div class="text-center mb-16">
-      <h2 class="text-3xl sm:text-4xl font-bold mb-4">What I Bring</h2>
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4">{t("What I Bring", "Qué aporto")}</h2>
       <p class="text-[var(--color-text-secondary)] max-w-2xl mx-auto text-lg">
-        End-to-end AI engineering across research, industry, and education. From LLM agents and generative AI to computer vision and scalable pipelines — complete systems that solve real problems.
+        {t("End-to-end AI engineering across research, industry, and education. From LLM agents and generative AI to computer vision and scalable pipelines — complete systems that solve real problems.", "Ingeniería de IA de punta a punta en investigación, industria y educación. De agentes LLM e IA generativa a visión por computador y pipelines escalables: sistemas completos que resuelven problemas reales.")}
       </p>
     </div>
     <div class="grid md:grid-cols-2 gap-6">

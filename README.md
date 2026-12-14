@@ -22,6 +22,8 @@ and a downloadable CV.
 
 ```
 src/pages/index.astro     the page, composed from the sections below
+src/pages/es/index.astro  the same page in Spanish (/es/)
+src/i18n/es.ts            Spanish copy, keyed by the English title of each item
 src/components/           Header, Hero, ValueProp, Projects, Experience, Education, Contact, Footer
 src/layouts/              base layout: metadata, Open Graph, JSON-LD, font preload
 public/                   favicons, project thumbnails, Open Graph image and the CV (PDF)

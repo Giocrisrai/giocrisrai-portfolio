@@ -6,20 +6,28 @@ import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal
 interface Props {
   title?: string;
   description?: string;
+  lang?: "en" | "es";
 }
 
+const es = Astro.props.lang === "es";
 const {
-  title = "Giocrisrai Godoy | AI Engineer — LLM Agents, RAG & LLM Security",
-  description = "AI Engineer in Chile, working remotely: LLM agents and RAG in production, LLM security audits (OWASP LLM Top 10), computer vision and MLOps. Open to Senior AI Engineer, Forward Deployed Engineer and AI security roles. Ingeniero de IA: agentes LLM, RAG y seguridad de IA."
+  lang = "en",
+  title = es
+    ? "Giocrisrai Godoy | Ingeniero de IA — agentes LLM, RAG y seguridad de LLM"
+    : "Giocrisrai Godoy | AI Engineer — LLM Agents, RAG & LLM Security",
+  description = es
+    ? "Ingeniero de IA en Chile, con trabajo remoto: agentes LLM y RAG en producción, auditorías de seguridad de LLM (OWASP LLM Top 10), visión por computador y MLOps. Disponible para proyectos, consultoría y cargos de Senior AI Engineer, Forward Deployed Engineer y seguridad de IA."
+    : "AI Engineer in Chile, working remotely: LLM agents and RAG in production, LLM security audits (OWASP LLM Top 10), computer vision and MLOps. Open to Senior AI Engineer, Forward Deployed Engineer and AI security roles. Ingeniero de IA: agentes LLM, RAG y seguridad de IA.",
 } = Astro.props;
 
 const url = "https://www.giocrisrai.com/";
+const urlPagina = es ? `${url}es/` : url;
 const persona = {
   "@type": "Person",
   "@id": `${url}#persona`,
   name: "Giocrisrai Godoy Bonillo",
   url,
-  jobTitle: "AI Engineer",
+  jobTitle: es ? "Ingeniero de IA" : "AI Engineer",
   image: `${url}images/giocrisrai-godoy.webp`,
   address: { "@type": "PostalAddress", addressLocality: "Puerto Montt", addressCountry: "CL" },
   knowsLanguage: ["es", "en"],
@@ -57,7 +65,7 @@ const datosEstructurados = { "@context": "https://schema.org", "@graph": [person
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
@@ -66,10 +74,14 @@ const datosEstructurados = { "@context": "https://schema.org", "@graph": [person
     <meta name="author" content="Giocrisrai Godoy Bonillo" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <link rel="canonical" href={url} />
-    <meta property="og:url" content={url} />
+    <link rel="canonical" href={urlPagina} />
+    <link rel="alternate" hreflang="en" href={url} />
+    <link rel="alternate" hreflang="es" href={`${url}es/`} />
+    <link rel="alternate" hreflang="x-default" href={url} />
+    <meta property="og:url" content={urlPagina} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={es ? "es_CL" : "en_US"} />
+    <meta property="og:locale:alternate" content={es ? "en_US" : "es_CL"} />
     <meta property="og:image" content="https://www.giocrisrai.com/images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -88,7 +100,7 @@ const datosEstructurados = { "@context": "https://schema.org", "@graph": [person
   </head>
   <body class="antialiased">
     <a href="#hero" class="sr-only focus:not-sr-only focus:fixed focus:top-0 focus:left-0 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[var(--color-accent)] focus:text-[var(--color-bg-primary)] focus:font-semibold">
-      Skip to main content
+      {es ? "Saltar al contenido principal" : "Skip to main content"}
     </a>
     <slot />
   </body>
