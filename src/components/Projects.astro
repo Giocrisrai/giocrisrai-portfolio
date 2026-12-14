@@ -8,6 +8,8 @@ const projects = [
     tags: ["OWASP LLM", "Red Teaming", "Prompt Injection", "Python", "Security"],
     link: "https://github.com/Giocrisrai/agent-assurance",
     image: "/images/projects/agent-assurance.webp",
+    video: "/videos/agent-assurance.mp4",
+    videoLabel: "Screen recording: scrolling through the sample security report, from the findings table to the evidence for each finding",
     imageAlt: "Sample security report: findings table with severities mapped to OWASP LLM Top 10 categories",
     demo: "https://giocrisrai.github.io/agent-assurance/",
     demoLabel: "See a sample report",
@@ -30,6 +32,8 @@ const projects = [
     tags: ["Transformers", "Diffusion Models", "PyTorch", "SE(3) Lie Groups", "BOP Benchmark", "ROS 2"],
     link: "https://github.com/Giocrisrai/pose6dof-transformers-diffusion",
     image: "/images/projects/pose6dof.webp",
+    video: "/videos/pose6dof.mp4",
+    videoLabel: "Video: simulated robot arm picks an L-bracket and places it, with the estimated 6-DoF pose shown on screen",
     imageAlt: "Thesis dashboard header with key metrics: AUC ADD-S 0.908, +3.0 pp over GDR-Net++, 6.29 s end-to-end cycle",
     demo: "https://giocrisrai.github.io/pose6dof-transformers-diffusion/",
     demoLabel: "Live dashboard",
@@ -42,6 +46,8 @@ const projects = [
     tags: ["React 19", "TypeScript", "Gemini", "Vitest", "GitHub Pages"],
     link: "https://github.com/Giocrisrai/teaching_assistant_in_code_review",
     image: "/images/projects/code-reviewer.webp",
+    video: "/videos/code-reviewer.mp4",
+    videoLabel: "Screen recording: opening the sample evaluation report and scrolling through the per-criterion scores",
     imageAlt: "Sample evaluation report: overall score 75/100, grade 5.1 on the Chilean 1.0–7.0 scale and written feedback by criterion",
     demo: "https://giocrisrai.github.io/teaching_assistant_in_code_review/",
     demoLabel: "Live demo",
@@ -98,6 +104,8 @@ const projects = [
     tags: ["RAG", "FastAPI", "OpenAI", "Pinecone", "Docker", "Streamlit"],
     link: "https://github.com/Giocrisrai/chatpdfgio",
     image: "/images/projects/chatpdfgio.webp",
+    video: "/videos/chatpdfgio.mp4",
+    videoLabel: "Screen recording: indexing the sample document, asking a question and getting the ranked passages",
     imageAlt: "In-browser retrieval demo: a question with the ranked document passages that answer it",
     demo: "https://giocrisrai.github.io/chatpdfgio/",
     demoLabel: "In-browser retrieval demo",
@@ -142,11 +150,23 @@ const projects = [
               {project.highlight}
             </span>
           </div>
-          <div class:list={["grid gap-6 items-start", project.image && "md:grid-cols-[minmax(0,1fr)_18rem]"]}>
+          <div class:list={["grid gap-6 items-start", project.image && (project.video ? "md:grid-cols-[minmax(0,1fr)_20rem] lg:grid-cols-[minmax(0,1fr)_26rem]" : "md:grid-cols-[minmax(0,1fr)_18rem]")]}>
           {project.image && (
-            <a href={project.demo ?? project.link} target="_blank" rel="noopener noreferrer" class="block md:order-last rounded-lg overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-accent)]/60 transition-colors" aria-label={`Open ${project.title}${project.demo ? " demo" : " on GitHub"}`}>
-              <img src={project.image} alt={project.imageAlt} width="800" height="450" loading="lazy" decoding="async" class="w-full h-auto aspect-video object-cover" />
-            </a>
+            <div class="relative md:order-last" data-clip={project.video ? "" : undefined}>
+              <a href={project.demo ?? project.link} target="_blank" rel="noopener noreferrer" class="relative block rounded-lg overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-accent)]/60 transition-colors" aria-label={`Open ${project.title}${project.demo ? " demo" : " on GitHub"}`}>
+                <img src={project.image} alt={project.imageAlt} width="800" height="450" loading="lazy" decoding="async" class="w-full h-auto aspect-video object-cover" />
+                {project.video && (
+                  <video src={project.video} aria-label={project.videoLabel} width="800" height="450" muted loop playsinline preload="none" class="clip-video absolute inset-0 w-full h-full object-cover"></video>
+                )}
+              </a>
+              {project.video && (
+                <button type="button" hidden class="clip-toggle absolute bottom-2 right-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-bg-primary)]/85 px-3 py-1.5 text-xs font-medium text-[var(--color-text-primary)] border border-[var(--color-border)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors" aria-pressed="false">
+                  <svg aria-hidden="true" class="clip-icon-pause w-3 h-3" viewBox="0 0 12 12" fill="currentColor"><rect x="2" y="1.5" width="3" height="9" rx="0.5" /><rect x="7" y="1.5" width="3" height="9" rx="0.5" /></svg>
+                  <svg aria-hidden="true" class="clip-icon-play w-3 h-3 hidden" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.6v8.8a.5.5 0 00.76.43l7.2-4.4a.5.5 0 000-.86l-7.2-4.4A.5.5 0 003 1.6z" /></svg>
+                  <span class="clip-label">Pause clip</span>
+                </button>
+              )}
+            </div>
           )}
           <div class="flex items-start justify-between gap-4 min-w-0">
             <div class="flex-1 min-w-0">
@@ -181,3 +201,54 @@ const projects = [
     </div>
   </div>
 </section>
+
+<style>
+  /* El clip se superpone a la imagen y solo aparece cuando ya esta reproduciendo. */
+  .clip-video {
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .clip-video[data-activo] {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  // Clips de demo: se cargan y reproducen solo al entrar en pantalla, y se pausan al salir.
+  // Sin movimiento automatico si la persona pidio menos movimiento o ahorro de datos.
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+
+  for (const bloque of document.querySelectorAll<HTMLElement>("[data-clip]")) {
+    const video = bloque.querySelector<HTMLVideoElement>("video")!;
+    const boton = bloque.querySelector<HTMLButtonElement>(".clip-toggle")!;
+    const texto = boton.querySelector(".clip-label")!;
+    let pausadoAMano = sinMovimiento || ahorro;
+    let visible = false;
+
+    const pintar = () => {
+      const enPausa = video.paused;
+      texto.textContent = enPausa ? "Play clip" : "Pause clip";
+      boton.setAttribute("aria-pressed", String(!enPausa));
+      boton.querySelector(".clip-icon-pause")!.classList.toggle("hidden", enPausa);
+      boton.querySelector(".clip-icon-play")!.classList.toggle("hidden", !enPausa);
+    };
+    const reproducir = () => video.play().catch(() => {});
+
+    video.addEventListener("playing", () => { video.dataset.activo = ""; pintar(); });
+    video.addEventListener("pause", pintar);
+    boton.hidden = false;
+    pintar();
+
+    boton.addEventListener("click", () => {
+      if (video.paused) { pausadoAMano = false; reproducir(); }
+      else { pausadoAMano = true; video.pause(); }
+    });
+
+    new IntersectionObserver(([entrada]) => {
+      visible = entrada.isIntersecting;
+      if (visible && !pausadoAMano) reproducir();
+      else if (!visible) video.pause();
+    }, { threshold: 0.6 }).observe(bloque);
+  }
+</script>
