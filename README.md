@@ -2,7 +2,7 @@
 
 **Live:** [giocrisrai.com](https://www.giocrisrai.com/)
 
-[![Giocrisrai Godoy, AI Engineer: LLM security and assurance](public/images/og-image.png)](https://www.giocrisrai.com/)
+[![Giocrisrai Godoy, AI Engineer: LLM agents and RAG in production, LLM security, forward-deployed delivery](public/images/og-image.png)](https://www.giocrisrai.com/)
 
 Personal site of Giocrisrai Godoy Bonillo, AI Engineer (LLM security & assurance, AI agents,
 computer vision for robotics, MLOps). One static page: projects, experience, education, contact
