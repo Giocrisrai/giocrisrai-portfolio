@@ -7,11 +7,14 @@ interface Props {
   title?: string;
   description?: string;
   lang?: "en" | "es";
+  /** Páginas que no deben aparecer en buscadores (404): sin canonical ni hreflang. */
+  noindex?: boolean;
 }
 
 const es = Astro.props.lang === "es";
 const {
   lang = "en",
+  noindex = false,
   title = es
     ? "Giocrisrai Godoy | Ingeniero de IA — agentes LLM, RAG y seguridad de LLM"
     : "Giocrisrai Godoy | AI Engineer — LLM Agents, RAG & LLM Security",
@@ -74,11 +77,15 @@ const datosEstructurados = { "@context": "https://schema.org", "@graph": [person
     <meta name="author" content="Giocrisrai Godoy Bonillo" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <link rel="canonical" href={urlPagina} />
-    <link rel="alternate" hreflang="en" href={url} />
-    <link rel="alternate" hreflang="es" href={`${url}es/`} />
-    <link rel="alternate" hreflang="x-default" href={url} />
-    <meta property="og:url" content={urlPagina} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={urlPagina} />
+        <link rel="alternate" hreflang="en" href={url} />
+        <link rel="alternate" hreflang="es" href={`${url}es/`} />
+        <link rel="alternate" hreflang="x-default" href={url} />
+        <meta property="og:url" content={urlPagina} />
+      </>
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={es ? "es_CL" : "en_US"} />
     <meta property="og:locale:alternate" content={es ? "en_US" : "es_CL"} />

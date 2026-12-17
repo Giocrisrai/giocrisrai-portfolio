@@ -1,0 +1,6 @@
+# URLs de la plantilla anterior (Stackbit, 2021 - abril 2026) que tienen equivalente en la página actual.
+# /blog/* no está: eran artículos de muestra sin equivalente, y un 404 es la respuesta correcta.
+/portfolio      /#projects  301
+/portfolio/*    /#projects  301
+/about          /#about     301
+/contact        /#contact   301
