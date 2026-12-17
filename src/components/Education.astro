@@ -66,7 +66,7 @@ const publications = es ? traducir(publicationsBase, publicaciones, "title") : p
     <div class="text-center mb-16">
       <h2 class="text-3xl sm:text-4xl font-bold mb-4">{t("Education & Credentials", "Formación y credenciales")}</h2>
       <p class="text-[var(--color-text-secondary)] max-w-2xl mx-auto text-lg">
-        {t("A master's in AI, a second master's in mathematical engineering with the thesis already defended, an engineering background, and continuous applied research.", "Un magíster en IA, un segundo magíster en ingeniería matemática con la tesis ya defendida, formación de ingeniero e investigación aplicada continua.")}
+        {t("A master's in AI, a second master's in mathematical engineering with the thesis defended and one course remaining, an engineering background, and continuous applied research.", "Un magíster en IA, un segundo magíster en ingeniería matemática con la tesis defendida y una asignatura pendiente, formación de ingeniero e investigación aplicada continua.")}
       </p>
     </div>
     <div class="grid lg:grid-cols-2 gap-10">
@@ -84,7 +84,7 @@ const publications = es ? traducir(publicationsBase, publicaciones, "title") : p
                     <h4 class="font-semibold">{degree.title}</h4>
                     {degree.inProgress && (
                       <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--color-accent)]/10 text-[var(--color-accent)] font-medium">
-                        {t("Thesis defended", "Tesis defendida")}
+                        {t("Thesis defended · one course remaining", "Tesis defendida · resta una asignatura")}
                       </span>
                     )}
                   </div>
