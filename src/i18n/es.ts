@@ -47,6 +47,7 @@ export const proyectos: Record<string, Campos> = {
     description:
       "Stack de autonomía moderno para un Duckiebot sobre una Jetson Nano sin soporte (JetPack 4.6 / Python 3.6): detección de objetos con YOLO26 entrenada fuera del robot y desplegada con TensorRT (mAP50 0,937), seguimiento de carril con visión clásica para reservar la GPU a una sola red, planificación de ruta en dos capas (reactiva + A*/BFS), monitoreo de salud, un controlador de motores nativo para Jetson y un entorno Gymnasium + PPO. 397 pruebas y simulación sin el robot.",
     imageAlt: "Cuadro del simulador: el robot sigue las líneas del carril y detecta la línea roja de detención en una intersección",
+    demoLabel: "Probar el detector",
   },
   "Conversational clinical triage & waitlist": {
     title: "Triage clínico conversacional y lista de espera",
