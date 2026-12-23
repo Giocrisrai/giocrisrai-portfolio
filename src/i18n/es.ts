@@ -148,7 +148,7 @@ export const experiencia: Record<string, Campos> = {
   "University Professor & Applied Researcher": {
     title: "Docente universitario e investigador aplicado",
     description:
-      "Docencia en Machine Learning, Deep Learning, Big Data y Blockchain. Líder técnico de krinoInsight, una plataforma de corrección con IA desarrollada como proyecto institucional de investigación aplicada con Duoc UC. Proyecto de avatares de Lengua de Señas Chilena (Duoc UC con Canal 13). Construí un stack de autonomía modernizado para el programa de robótica Duckietown. Material de las asignaturas publicado como repositorios abiertos en GitHub; tutor y autor de plantillas en hackathons de IA (Congreso Social UC 2026, hackathon de salud de Duoc UC 2025); talleres prácticos de agentes de IA para la red de bibliotecas.",
+      "Docencia en Machine Learning, Deep Learning, Big Data y Blockchain. Líder técnico de krinoInsight, una plataforma de corrección con IA desarrollada como proyecto institucional de investigación aplicada con Duoc UC. Como complemento a la docencia, diseño instruccional de maletas didácticas completas junto a docentes codiseñadores (cuatro asignaturas en el segundo semestre de 2026). Proyecto de avatares de Lengua de Señas Chilena (Duoc UC con Canal 13). Construí un stack de autonomía modernizado para el programa de robótica Duckietown. Material de las asignaturas publicado como repositorios abiertos en GitHub; tutor y autor de plantillas en hackathons de IA (Congreso Social UC 2026, hackathon de salud de Duoc UC 2025); talleres prácticos de agentes de IA para la red de bibliotecas.",
   },
   "Data Engineer": {
     company: "MTsolutions — Your Smart Factory, remoto",
