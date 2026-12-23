@@ -93,9 +93,9 @@ export const proyectos: Record<string, Campos> = {
     category: "Audio y DSP en tiempo real",
     highlight: "Proyecto personal de software libre",
     description:
-      "Software libre para practicar guitarra en macOS: detección de tono en tiempo real desde el cable Rocksmith Real Tone, afinador y monitor del diapasón, ejercicios monofónicos (escalas, arpegios, intervalos, lectura) evaluados en nota, afinación y tempo, y un carril para tocar sobre la pieza. Núcleo de audio en Python e interfaz en React 19.",
-    imageAlt: "Pantalla de práctica con el carril de notas en movimiento y los números de traste",
-    videoLabel: "Grabación de pantalla: el afinador sigue las notas en vivo y luego el carril recorre la pieza cuerda por cuerda",
+      "Software libre para practicar guitarra en macOS: detección de tono en tiempo real desde el cable Rocksmith Real Tone, afinador y monitor del diapasón, ejercicios monofónicos (escalas, arpegios, intervalos, lectura) evaluados en nota, afinación y tempo, y un carril para tocar sobre la pieza en un escenario 3D generado por completo con código. Núcleo de audio en Python, amplificador en Rust e interfaz en React 19 y three.js.",
+    imageAlt: "Valle nocturno en 3D con seis cuerdas de colores y fichas numeradas que se acercan a la línea donde se tocan",
+    videoLabel: "El escenario 3D durante una pasada del guitarrista sintético: las notas bajan por las cuerdas y lanzan chispas al acertarlas",
   },
   "Mining QA Pipelines at Alaya": {
     title: "Pipelines de QA para minería en Alaya",
