@@ -28,7 +28,7 @@ export const proyectos: Record<string, Campos> = {
     description:
       "Tesis de magíster: pipeline de punta a punta que integra FoundationPose (Transformers, CVPR 2024) frente a la línea base GDR-Net++ en los benchmarks BOP (AUC ADD-S 0,908 en YCB-V y 0,957 en T-LESS; +3,0 y +3,6 pp de Mean AR sobre la línea base), con una Diffusion Policy que genera las trayectorias de agarre. Trabajo posterior a la tesis, todo en simulación: un muestreador destilado de un solo paso (3,9 ms de mediana en un M1) y un pick-and-place con apariencia aleatoria que subió de 36% a 92% (sin distractores). Más de 300 pruebas, intervalos de confianza bootstrap al 95% publicados como paquete en PyPI (bop-bootstrap-ci) y matemática de grupos de Lie (SE(3)/SO(3)). Archivado con DOI 10.5281/zenodo.24719056.",
     imageAlt: "Encabezado del panel de la tesis con las métricas clave: AUC ADD-S 0,908, +3,0 pp sobre GDR-Net++ y ciclo completo de 6,29 s",
-    videoLabel: "Video: un brazo robótico simulado toma una escuadra en L y la deposita, con la pose 6-DoF estimada en pantalla",
+    videoLabel: "Repetición 3D de una grabación de CoppeliaSim: el brazo toma un cubo de entre otras piezas y lo deja en la zona de depósito",
     demoLabel: "Panel de resultados en vivo",
   },
   "AI Code Reviewer": {
