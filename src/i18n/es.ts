@@ -71,13 +71,15 @@ export const proyectos: Record<string, Campos> = {
     description:
       "Prototipo para generar avatares de apariencia humana realista que traducen a Lengua de Señas Chilena en transmisiones de televisión. Colaboración entre Duoc UC y Canal 13 para mejorar la accesibilidad de la programación. El equipo ganó el premio al favorito del público en el Demo Day de Duoc UC.",
   },
-  "Predictive Environmental Monitoring (CROCO-OCEAN)": {
-    title: "Monitoreo ambiental predictivo (CROCO-OCEAN)",
+  "Fjordwatch: early warning for salmon farms": {
+    title: "Fjordwatch: alerta temprana para centros de salmón",
     category: "IA para industrias reguladas",
-    highlight: "IA ambiental para la acuicultura",
+    highlight: "Código abierto · panel en vivo · API REST y servidor MCP",
     description:
-      "Deep learning sobre un modelo oceanográfico de alta resolución (CROCO-OCEAN) para predecir series temporales de variables ambientales en una concesión salmonera real del sur de Chile: la base para alertas tempranas y para los informes ambientales que exige la normativa. Pipeline NetCDF→CSV y comparación de redes DNN, CNN y RNN.",
-    imageAlt: "Pronóstico a 24 horas de la temperatura del agua normalizada con una LSTM, frente a los valores observados",
+      "Pronóstico a siete días de la temperatura del mar en cinco zonas de cultivo del sur de Chile, y el oxígeno que necesitará el salmón a esa temperatura. Una tarea diaria compara modelos estadísticos con Chronos-3, un modelo de series de tiempo ya entrenado, en fechas pasadas que no han visto, y publica el error medido: entre 8 y 13 % menos que suponer que nada cambia. Incluye bandas de incertidumbre conformales, revisión de archivos de sensores, Docker y un servidor MCP para agentes de IA. Todavía no se ha probado en un centro. Nació de mi tesis de máster de 2021 sobre el modelo CROCO-OCEAN, cuyo error de datos se explica en el repositorio.",
+    imageAlt: "Ilustración 3D de una jaula de salmones vista bajo el agua, con sensores a 5 y 10 metros",
+    videoLabel: "Ilustración 3D de una jaula de salmones y, después, el pronóstico de temperatura a siete días del seno de Reloncaví",
+    demoLabel: "Panel en vivo",
   },
   ChatPDFGio: {
     category: "RAG y LLM",
