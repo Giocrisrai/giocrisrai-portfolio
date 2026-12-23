@@ -13,10 +13,11 @@ const base = [
     link: "https://github.com/Giocrisrai/agent-assurance",
     image: "/images/projects/agent-assurance.webp",
     video: "/videos/agent-assurance.mp4",
-    videoLabel: "Screen recording: scrolling through the sample security report, from the findings table to the evidence for each finding",
+    videoLabel: "Screen recording: scanning a sample agent in the terminal, then the evidence behind the first finding",
     imageAlt: "Sample security report: findings table with severities mapped to OWASP LLM Top 10 categories",
     demo: "https://giocrisrai.github.io/agent-assurance/",
     demoLabel: "See a sample report",
+    explainer: "https://giocrisrai.github.io/agent-assurance/explainer.mp4",
   },
   {
     category: "AI for Education",
@@ -44,29 +45,33 @@ const base = [
   },
   {
     category: "AI for Education",
-    highlight: "Open source · live demo · EN/ES · 36 tests",
+    highlight: "Open source · live demo · EN/ES · 77 tests",
     title: "AI Code Reviewer",
     description: "Web app that grades student code against a rubric with Google Gemini: it ingests a GitHub repository or a ZIP file and returns per-criterion scores, actionable feedback and a final grade, exportable to PDF. The public demo runs without an API key and shows a sample report.",
     tags: ["React 19", "TypeScript", "Gemini", "Vitest", "GitHub Pages"],
     link: "https://github.com/Giocrisrai/teaching_assistant_in_code_review",
     image: "/images/projects/code-reviewer.webp",
     video: "/videos/code-reviewer.mp4",
-    videoLabel: "Screen recording: opening the sample evaluation report and scrolling through the per-criterion scores",
+    videoLabel: "Screen recording: choosing a submission, reading the sample report by criterion and editing it",
     imageAlt: "Sample evaluation report: overall score 75/100, grade 5.1 on the Chilean 1.0–7.0 scale and written feedback by criterion",
     demo: "https://giocrisrai.github.io/teaching_assistant_in_code_review/",
     demoLabel: "Live demo",
+    explainer: "https://giocrisrai.github.io/teaching_assistant_in_code_review/explainer.mp4",
   },
   {
     category: "Robotics & Edge AI",
     highlight: "Autonomous Duckiebot on Jetson Nano",
     title: "Duckietown DB21-J4 — modernized autonomy stack",
-    description: "Modern autonomy stack for a Duckiebot on an end-of-life Jetson Nano (JetPack 4.6 / Python 3.6): YOLO26 object detection trained off-robot and deployed with TensorRT (mAP50 0.937), classical-vision lane following to keep the GPU for one network, two-layer route planning (reactive + A*/BFS), health monitoring, a native Jetson motor driver and a Gymnasium + PPO environment. 397 tests, simulation without the robot.",
+    description: "Modern autonomy stack for a Duckiebot on an end-of-life Jetson Nano (JetPack 4.6 / Python 3.6): YOLO26 object detection trained off-robot and deployed with TensorRT (mAP50 0.937), classical-vision lane following to keep the GPU for one network, two-layer route planning (reactive + A*/BFS), health monitoring, a native Jetson motor driver and a Gymnasium + PPO environment. 404 tests, simulation without the robot.",
     tags: ["YOLO", "TensorRT", "ROS", "Jetson", "Reinforcement Learning", "Robotics"],
     link: "https://github.com/Giocrisrai/duckietown-db21j4-autonomy",
     demo: "https://huggingface.co/spaces/giocrisrai/duckiebot-detector",
     demoLabel: "Try the detector",
+    explainer: "https://github.com/Giocrisrai/duckietown-db21j4-autonomy/raw/main/docs/media/sim-mission.mp4",
+    video: "/videos/duckietown.mp4",
+    videoLabel: "Simulation: the robot follows the lane, brakes for a duck, resumes and drives through three intersections",
     image: "/images/projects/duckietown.webp",
-    imageAlt: "Simulator frame: the robot follows the lane markings and detects the red stop line at an intersection",
+    imageAlt: "Simulated mission: the robot stops for a duck in the lane, next to its speed, route and camera image",
   },
   {
     category: "Conversational AI · Healthcare",
@@ -104,7 +109,7 @@ const base = [
   },
   {
     category: "RAG & LLMs",
-    highlight: "Full-stack RAG · answers cite their sources · 34 tests",
+    highlight: "Full-stack RAG · answers cite their sources · 49 tests",
     title: "ChatPDFGio",
     description: "Chat with PDFs, Word files, slides and audio. Answers are grounded on the retrieved passages and cite the pages they came from. FastAPI backend on current OpenAI and Pinecone SDKs, Streamlit client, Docker, and a local backend that runs the whole pipeline offline.",
     tags: ["RAG", "FastAPI", "OpenAI", "Pinecone", "Docker", "Streamlit"],
@@ -115,6 +120,7 @@ const base = [
     imageAlt: "In-browser retrieval demo: a question with the ranked document passages that answer it",
     demo: "https://giocrisrai.github.io/chatpdfgio/",
     demoLabel: "In-browser retrieval demo",
+    explainer: "https://giocrisrai.github.io/chatpdfgio/explainer.mp4",
   },
   {
     category: "Audio & Real-time DSP",
@@ -185,11 +191,18 @@ const projects = es ? traducir(base, proyectos, "title") : base;
               <p class="text-[var(--color-text-secondary)] leading-relaxed mb-4">
                 {project.description}
               </p>
+              <div class="flex flex-wrap gap-x-6">
               {project.demo && (
                 <a href={project.demo} target="_blank" rel="noopener noreferrer" class="inline-block py-2 mb-2 text-sm font-medium text-[var(--color-accent)] underline-offset-4 hover:underline">
                   {project.demoLabel} →
                 </a>
               )}
+              {project.explainer && (
+                <a href={project.explainer} target="_blank" rel="noopener noreferrer" class="inline-block py-2 mb-2 text-sm font-medium text-[var(--color-accent)] underline-offset-4 hover:underline">
+                  {t("Watch the video", "Ver el video (en inglés)")} →<span class="sr-only">: {project.title}</span>
+                </a>
+              )}
+              </div>
               <div class="flex flex-wrap gap-2">
                 {project.tags.map(tag => (
                   <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--color-bg-primary)] text-[var(--color-text-muted)] border border-[var(--color-border)]">

@@ -10,7 +10,7 @@ export const proyectos: Record<string, Campos> = {
     description:
       "Metodología y arnés de pruebas para evaluar la seguridad de agentes y aplicaciones LLM en producción, según el OWASP Top 10 for LLM Applications. Nace de auditorías reales: 5 sondas (errores verbosos, confusión de tipos, fuga del system prompt, integridad de datos, entrada no acotada), un generador de informes listo para el cliente y CI en Python 3.11–3.13. Publicado en PyPI (pip install llm-agent-assurance), con DOI citable: 10.5281/zenodo.24698791.",
     imageAlt: "Informe de seguridad de ejemplo: tabla de hallazgos con severidades y categorías del OWASP LLM Top 10",
-    videoLabel: "Grabación de pantalla: recorrido por el informe de seguridad de ejemplo, desde la tabla de hallazgos hasta la evidencia de cada uno",
+    videoLabel: "Grabación de pantalla: se analiza un agente de ejemplo en la terminal y aparece la evidencia del primer hallazgo",
     demoLabel: "Ver un informe de ejemplo",
   },
   "krinoInsight — AI grading platform": {
@@ -33,11 +33,11 @@ export const proyectos: Record<string, Campos> = {
   },
   "AI Code Reviewer": {
     category: "IA para educación",
-    highlight: "Software libre · demo en vivo · EN/ES · 36 pruebas",
+    highlight: "Software libre · demo en vivo · EN/ES · 77 pruebas",
     description:
       "Aplicación web que corrige código de estudiantes con una rúbrica usando Google Gemini: recibe un repositorio de GitHub o un archivo ZIP y devuelve puntajes por criterio, retroalimentación accionable y una nota final, exportable a PDF. La demo pública funciona sin clave de API y muestra un informe de ejemplo.",
     imageAlt: "Informe de evaluación de ejemplo: puntaje 75/100, nota 5,1 en la escala chilena de 1,0 a 7,0 y retroalimentación por criterio",
-    videoLabel: "Grabación de pantalla: se abre el informe de evaluación de ejemplo y se recorren los puntajes por criterio",
+    videoLabel: "Grabación de pantalla: se elige una entrega, se lee el informe de ejemplo por criterio y se edita",
     demoLabel: "Demo en vivo",
   },
   "Duckietown DB21-J4 — modernized autonomy stack": {
@@ -45,8 +45,9 @@ export const proyectos: Record<string, Campos> = {
     category: "Robótica e IA en el borde",
     highlight: "Duckiebot autónomo en una Jetson Nano",
     description:
-      "Stack de autonomía moderno para un Duckiebot sobre una Jetson Nano sin soporte (JetPack 4.6 / Python 3.6): detección de objetos con YOLO26 entrenada fuera del robot y desplegada con TensorRT (mAP50 0,937), seguimiento de carril con visión clásica para reservar la GPU a una sola red, planificación de ruta en dos capas (reactiva + A*/BFS), monitoreo de salud, un controlador de motores nativo para Jetson y un entorno Gymnasium + PPO. 397 pruebas y simulación sin el robot.",
-    imageAlt: "Cuadro del simulador: el robot sigue las líneas del carril y detecta la línea roja de detención en una intersección",
+      "Stack de autonomía moderno para un Duckiebot sobre una Jetson Nano sin soporte (JetPack 4.6 / Python 3.6): detección de objetos con YOLO26 entrenada fuera del robot y desplegada con TensorRT (mAP50 0,937), seguimiento de carril con visión clásica para reservar la GPU a una sola red, planificación de ruta en dos capas (reactiva + A*/BFS), monitoreo de salud, un controlador de motores nativo para Jetson y un entorno Gymnasium + PPO. 404 pruebas y simulación sin el robot.",
+    imageAlt: "Misión simulada: el robot frena ante un pato en el carril, junto a su velocidad, la ruta y la imagen de su cámara",
+    videoLabel: "Simulación: el robot sigue el carril, frena ante un pato, continúa y pasa tres intersecciones",
     demoLabel: "Probar el detector",
   },
   "Conversational clinical triage & waitlist": {
@@ -80,7 +81,7 @@ export const proyectos: Record<string, Campos> = {
   },
   ChatPDFGio: {
     category: "RAG y LLM",
-    highlight: "RAG full-stack · responde citando sus fuentes · 34 pruebas",
+    highlight: "RAG full-stack · responde citando sus fuentes · 49 pruebas",
     description:
       "Conversa con PDF, documentos Word, presentaciones y audio. Las respuestas se construyen con los pasajes recuperados y citan las páginas de donde salieron. Backend en FastAPI con los SDK actuales de OpenAI y Pinecone, cliente en Streamlit, Docker y un backend local que ejecuta todo el pipeline sin conexión.",
     imageAlt: "Demo de recuperación en el navegador: una pregunta con los pasajes del documento que la responden, ordenados",
