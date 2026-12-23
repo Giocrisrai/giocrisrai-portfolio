@@ -187,6 +187,9 @@ export const titulos: Record<string, Campos> = {
 };
 
 export const certificaciones: Record<string, Campos> = {
+  "AstroLab Seminar: Applied Forums in Astronomy & Astrophysics": {
+    name: "Seminario AstroLab: Foros Aplicados en Astronomía y Astrofísica",
+  },
   "Applied Research & Innovation Diploma": {
     name: "Diplomado en Investigación Aplicada e Innovación",
     issuer: "Duoc UC (110 h, nota 7,0/7,0)",
