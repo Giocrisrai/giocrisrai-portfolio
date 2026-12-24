@@ -37,6 +37,7 @@ Requires Node 24 and pnpm.
 pnpm install
 pnpm dev        # http://localhost:4321
 pnpm build      # static site in dist/
+pnpm check      # internal links, CSP and English/Spanish parity of dist/ (also runs in CI)
 pnpm preview
 ```
 
